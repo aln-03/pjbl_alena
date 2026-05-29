@@ -1,0 +1,100 @@
+import streamlit as st
+
+st.set_page_config(
+    page_title="matematika geometry",
+    page_icon=":fire:"
+)
+
+with st.sidebar:
+    col1, col2, col3 = st.columns([1,2,1])
+
+    with col2:
+        st.image("logoalena.png")
+
+    st.title("Bangun Datar")
+
+    pilihan = st.selectbox(
+        "Pilihan bangun datar",
+        ["persegi", "persegi panjang", "lingkaran", "trapesium", "jajar genjang"]
+    )
+
+    st.caption("Dibuat Dengan :fire: oleh **Alena Baby**")
+
+
+match pilihan:
+
+    case "persegi":
+        st.title("Persegi")
+        st.markdown("Menghitung `luas` dan `keliling` persegi")
+
+        sisi = st.number_input("Masukkan sisi")
+
+        if st.button("Hitung", type="primary"):
+            luas = sisi * sisi
+            keliling = 4 * sisi
+
+            st.success(f"Luas persegi adalah {luas} dan kelilingnya adalah {keliling}")
+            st.balloons()
+
+
+    case "persegi panjang":
+        st.title("Persegi Panjang")
+        st.markdown("Menghitung `luas` dan `keliling` persegi panjang")
+
+        panjang = st.number_input("Masukkan panjang")
+        lebar = st.number_input("Masukkan lebar")
+
+        if st.button("Hitung", type="primary"):
+            luas = panjang * lebar
+            keliling = 2 * (panjang + lebar)
+
+            st.success(f"Luas persegi panjang adalah {luas} dan kelilingnya adalah {keliling}")
+            st.balloons()
+
+
+    case "lingkaran":
+        st.title("Lingkaran")
+        st.markdown("Menghitung `luas` dan `keliling` lingkaran")
+
+        jarijari = st.number_input("Masukkan jari-jari")
+
+        if st.button("Hitung", type="primary"):
+            luas = 3.14 * jarijari * jarijari
+            keliling = 2 * 3.14 * jarijari
+
+            st.success(f"Luas lingkaran adalah {luas} dan kelilingnya adalah {keliling}")
+            st.balloons()
+
+
+    case "trapesium":
+        st.title("Trapesium")
+        st.markdown("Menghitung `luas` dan `keliling` trapesium")
+
+        sisi_atas = st.number_input("Masukkan sisi atas")
+        sisi_bawah = st.number_input("Masukkan sisi bawah")
+        tinggi = st.number_input("Masukkan tinggi")
+        sisi_miring1 = st.number_input("Masukkan sisi miring 1")
+        sisi_miring2 = st.number_input("Masukkan sisi miring 2")
+
+        if st.button("Hitung", type="primary"):
+            luas = 0.5 * (sisi_atas + sisi_bawah) * tinggi
+            keliling = sisi_atas + sisi_bawah + sisi_miring1 + sisi_miring2
+
+            st.success(f"Luas trapesium adalah {luas} dan kelilingnya adalah {keliling}")
+            st.balloons()
+
+
+    case "jajar genjang":
+        st.title("Jajar Genjang")
+        st.markdown("Menghitung `luas` dan `keliling` jajar genjang")
+
+        alas = st.number_input("Masukkan alas")
+        tinggi = st.number_input("Masukkan tinggi")
+        sisi_miring = st.number_input("Masukkan sisi miring")
+
+        if st.button("Hitung", type="primary"):
+            luas = alas * tinggi
+            keliling = 2 * (alas + sisi_miring)
+
+            st.success(f"Luas jajar genjang adalah {luas} dan kelilingnya adalah {keliling}")
+            st.balloons()
